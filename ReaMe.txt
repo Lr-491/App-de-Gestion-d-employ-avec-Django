@@ -1,0 +1,84 @@
+09/04/26 00h: 20min
+
+Création d'un project avec Django, Gestion d'employé
+
+Création du Backend Django
+
+1-/Créer un environnement virtuel
+python -m venv env
+
+Activation :
+env\Scripts\activate
+
+2-/Installation des dépendances
+
+pip install django 
+
+3-/Création du projet
+django-admin startproject employe_manager
+cd employe_manager
+
+
+4-/Création de l'application employe
+python manage.py startapp employe
+
+Maintenant la configuration de l'application
+
+5-/Modifier settings.py (expense_tracker/settings.py)
+
+Ajoute dans INSTALLED_APPS :
+INSTALLED_APPS = [
+    ...
+    'employe',
+]
+
+
+I-/Créer les modèles
+Dans employe/models.py
+    Employe
+
+II-/Enregistrer les modèles dans l’admin
+Dans employe/admin.py : 
+
+from .models import *
+
+admin.site.register(Employe) 
+
+
+III-/Faire les migrations
+python manage.py makemigrations
+python manage.py migrate
+
+IV-/Créer un superuser
+python manage.py createsuperuser
+username : John
+password : john123
+
+
+V-/Et enfin Lancer le serveur
+python manage.py runserver
+
+lien : `http://127.0.0.1:8000`
+
+
+resultat des dépendances django
+
+(env) PS C:\Users\Lion's-Tech\Desktop\Lawal\Django> pip install django
+Collecting django
+  Downloading django-6.0.4-py3-none-any.whl.metadata (3.9 kB)
+Collecting asgiref>=3.9.1 (from django)
+  Using cached asgiref-3.11.1-py3-none-any.whl.metadata (9.3 kB)
+Collecting sqlparse>=0.5.0 (from django)
+  Using cached sqlparse-0.5.5-py3-none-any.whl.metadata (4.7 kB)
+Collecting tzdata (from django)
+  Downloading tzdata-2026.1-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading django-6.0.4-py3-none-any.whl (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 130.7 kB/s  0:00:43
+Using cached asgiref-3.11.1-py3-none-any.whl (24 kB)
+Using cached sqlparse-0.5.5-py3-none-any.whl (46 kB)
+Downloading tzdata-2026.1-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, sqlparse, asgiref, django
+Successfully installed asgiref-3.11.1 django-6.0.4 sqlparse-0.5.5 tzdata-2026.1
+
+[notice] A new release of pip is available: 25.2 -> 26.0.1      
+[notice] To update, run: python.exe -m pip install --upgrade pip
